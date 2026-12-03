@@ -93,9 +93,11 @@ function step(d){load();var alt=h.classList.contains("alt");
   function show(){if(imgs[i]!==cur||!h.classList.contains("alt"))return;if(!covered)cur.style.zIndex=++z;cur.classList.remove("under");cur.classList.add("on")}
   cur.complete?show():cur.addEventListener("load",show,{once:true});
   b.setAttribute("aria-pressed","true");clearTimeout(timer);timer=setTimeout(back,HOLD)}
-b.addEventListener("pointerenter",function(e){if(e.pointerType==="mouse")step(1)});
+// hover steps once; every click or tap steps on, except a click right after the hover step
+var hov=0;
+b.addEventListener("pointerenter",function(e){if(e.pointerType==="mouse"){hov=Date.now();step(1)}});
 b.addEventListener("pointerdown",function(e){pt=e.pointerType});
-b.addEventListener("click",function(e){if(pt!=="mouse"||e.detail===0)step(1);pt=""});
+b.addEventListener("click",function(e){if(pt!=="mouse"||e.detail===0||Date.now()-hov>500)step(1);pt=""});
 addEventListener("keydown",function(e){if(e.repeat||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
   if(e.key==="ArrowRight")step(1);else if(e.key==="ArrowLeft")step(-1)});
 })();</script>
